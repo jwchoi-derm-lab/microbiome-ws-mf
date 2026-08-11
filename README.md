@@ -59,17 +59,42 @@ The study utilizes publicly available shotgun metagenomic sequencing datasets de
 
 A standardized computational workflow is applied to all datasets to minimize technical variation between studies.
 
-**Analysis workflow**
+**Pipeline overview**
 
 - Download raw sequencing data from NCBI SRA
 - Quality assessment and read trimming
 - Removal of human host sequences
 - Taxonomic profiling
+- Reconstruction of metagenome-assembled genomes (MAGs)
 - Alpha diversity analysis
 - Beta diversity analysis
 - Differential abundance analysis
 - Functional pathway prediction
 - Publication-quality visualization
+
+### 2.1 Metagenomic Data Processing and Quality Control
+
+Raw shotgun metagenomic sequencing reads were processed via a standardized pipeline to ensure data integrity and host decontamination. Sequence data derived from the Sequence Read Archive (SRA) were subjected to adapter trimming and low-quality base filtering (Phred score < 20). Given the cutaneous origin of our samples, rigorous host-depletion was performed by aligning reads against a reference human genome (hg38/GRCh38) using [aligner name]; only non-mapping (unmapped) reads were retained for subsequent metagenomic reconstruction and taxonomic profiling.
+
+### 2.2 Taxonomic Profiling
+
+To estimate the taxonomic composition of the skin microbiome, processed reads were profiled against a custom curated database using the Kraken2 taxonomic classification engine. Taxonomic abundances were normalized and summarized for comparative analysis across experimental conditions.
+
+### 2.3 Reconstruction and Characterization of Metagenome-Assembled Genomes (MAGs)
+
+To resolve the functional and genomic architecture of the skin microbiome, we employed a multi-kingdom approach to reconstruct MAGs.
+
+**Bacterial MAGs**
+
+De novo assembly was performed on quality-filtered reads using MEGAHIT. Contigs were binned based on tetranucleotide frequency and coverage statistics. MAG quality—specifically completeness and contamination—was assessed using the Genomic Unit Consistency (GUNC) framework to identify chimeric assemblies. High-quality MAGs were dereplicated at a 95% average nucleotide identity (ANI) threshold using dRep, and taxonomic classification was assigned using the Genome Taxonomy Database Toolkit (GTDB-Tk).
+
+**Eukaryotic and Fungal MAGs**
+
+A dedicated eukaryotic binning pipeline was implemented, incorporating EukCC for quality assessment and BUSCO for evaluating lineage-specific gene set completeness. Dereplicated eukaryotic MAGs underwent taxonomic classification and phylogenetic placement based on conserved markers.
+
+**Viral and Phage Discovery**
+
+Viral communities were explored via an in silico discovery pipeline using both reference-based and de novo detection methods. The search strategy leveraged specialized databases, including the Reference Viral Database (RVDB) and curated NCBI viral datasets, to detect diverse viral families, including Papillomaviridae (HPV), Polyomaviridae (HPyV), Herpesviridae (HHV), Anelloviridae, and Parvoviridae. Lineage-specific workflows were utilized to assess speciation, including genome rescue, read-mapping-based abundance estimation, and phylogenetic analysis of conserved open reading frames (ORFs) (e.g., L1 protein for HPV). Visual representations of viral genome integration and evolutionary trees were generated using iTOL.
 
 ---
 
